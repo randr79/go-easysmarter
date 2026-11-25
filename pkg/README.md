@@ -11,8 +11,9 @@ default RC4 key, and the 64-bit RSA key. JSON configuration used by the example
 commands is decoded directly into this type.
 
 Credentials can be keyed by the switch MAC address. `Default` is used when no
-MAC-specific entry exists. MAC matching uses the lower-case, colon-separated
-form produced by the library.
+MAC-specific entry exists. Each entry must use `Username` and `Password`; the
+legacy `User` and `Pass` names are not supported. MAC matching uses the
+lower-case, colon-separated form produced by the library.
 
 ## Manager
 

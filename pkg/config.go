@@ -13,27 +13,6 @@ type UserPass struct {
 	Password string
 }
 
-func (u *UserPass) UnmarshalJSON(data []byte) error {
-	var credentials struct {
-		Username string
-		Password string
-		User     string
-		Pass     string
-	}
-	if err := json.Unmarshal(data, &credentials); err != nil {
-		return err
-	}
-	u.Username = credentials.Username
-	if u.Username == "" {
-		u.Username = credentials.User
-	}
-	u.Password = credentials.Password
-	if u.Password == "" {
-		u.Password = credentials.Pass
-	}
-	return nil
-}
-
 type Network struct {
 	Interface net.Interface
 }

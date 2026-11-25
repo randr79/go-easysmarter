@@ -37,7 +37,8 @@ go run ./cmd/manager -example
 
 The example configuration documents the required network interface, protocol
 RC4/RSA keys, and switch credentials. Credentials can be specified per switch
-MAC address, with `Default` used as a fallback.
+MAC address, with `Default` used as a fallback. Credential entries use
+`Username` and `Password`; the legacy `User` and `Pass` names are not supported.
 
 Use the keys extracted from your own TP-Link client installation. Keys and
 credentials must not be committed to the repository.
