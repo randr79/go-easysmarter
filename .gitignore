@@ -21,8 +21,6 @@ go.work.sum
 
 bin/*
 docs
-.junk
 *.json
 cfg/*
 integration/*
-*_string.go
