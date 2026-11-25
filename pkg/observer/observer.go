@@ -22,6 +22,11 @@ type TlvMessage struct {
 	Content []tlv.TLV
 }
 
+// Decode converts the message's wire TLVs into JSON-friendly values.
+func (msg TlvMessage) Decode() (DecodedTLVs, error) {
+	return DecodeTLVs(msg.Content)
+}
+
 type MsgHandler func(msg TlvMessage, address netip.AddrPort, port uint16) error
 
 type observer struct {

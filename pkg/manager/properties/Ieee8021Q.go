@@ -40,7 +40,7 @@ func (i *Ieee8021QVlanMembers) UnmarshalBinary(data []byte) error {
 type Ieee8021QVlan struct {
 	Enabled  bool                   `tlv:"8704"`
 	Members  []Ieee8021QVlanMembers `tlv:"8705"`
-	MaxVlans uint8                  `tlv:"8707" schema:"readonly"`
+	MaxVlans uint8                  `tlv:"8707"`
 }
 
 func (Ieee8021QVlan) RequestCode() uint16 { return 8704 }
@@ -52,7 +52,7 @@ type Ieee8021QNativeVlan struct {
 
 type Ieee8021QPortNativeVlans struct {
 	Ports    []Ieee8021QNativeVlan `tlv:"8706"`
-	MaxVlans uint8                 `tlv:"8707" schema:"readonly"`
+	MaxVlans uint8                 `tlv:"8707"`
 }
 
 func (Ieee8021QPortNativeVlans) RequestCode() uint16 { return 8706 }

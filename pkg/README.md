@@ -60,7 +60,11 @@ obs := observer.NewObserver(cfg, func(
     source netip.AddrPort,
     destinationPort uint16,
 ) error {
-    // Decode, record, or forward msg.Content.
+    decoded, err := msg.Decode()
+    if err != nil {
+        return err
+    }
+    // Record, render, or forward decoded.
     return nil
 })
 
@@ -69,9 +73,10 @@ if err := obs.Observe(ctx); err != nil {
 }
 ```
 
-The observer listens on the switch and manager UDP ports and supplies decoded
-TLVs to the callback. It tracks negotiated per-switch session keys while the
-process is running.
+The observer listens on the switch and manager UDP ports and supplies protocol
+messages to the callback. `TlvMessage.Decode`, or the package-level
+`observer.DecodeTLVs`, converts their TLVs into named, JSON-friendly values. The
+observer tracks negotiated per-switch session keys while the process is running.
 
 ## Property models
 

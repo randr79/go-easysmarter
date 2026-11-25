@@ -8,7 +8,6 @@ import (
 	"os"
 
 	"github.com/randr79/go-easysmarter/cmd"
-	"github.com/randr79/go-easysmarter/cmd/observer/typed"
 	"github.com/randr79/go-easysmarter/pkg"
 	"github.com/randr79/go-easysmarter/pkg/observer"
 )
@@ -23,14 +22,14 @@ func run(cfg pkg.Config, seperator string) error {
 		FromIp   string
 		FromPort uint16
 		ToPort   uint16
-		Content  typed.TLVs
+		Content  observer.DecodedTLVs
 	}
 
 	enc := *json.NewEncoder(os.Stdout)
 	enc.SetIndent("", "    ")
 
 	dump := func(msg observer.TlvMessage, from netip.AddrPort, toPort uint16) error {
-		if t, err := typed.NewTLVs(msg.Content); err != nil {
+		if t, err := observer.DecodeTLVs(msg.Content); err != nil {
 			return err
 		} else if err := enc.Encode(msg.Header); err != nil {
 			return err

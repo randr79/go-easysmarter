@@ -39,7 +39,7 @@ func (i *IgmpMulticastIps) UnmarshalBinary(data []byte) error {
 }
 
 type IgmpMulticastIpTable struct {
-	IPs IgmpMulticastIps `tlv:"4353" schema:"readonly"`
+	IPs IgmpMulticastIps `tlv:"4353"`
 }
 
 func (IgmpMulticastIpTable) RequestCode() uint16 { return 4353 }

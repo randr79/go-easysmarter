@@ -8,7 +8,7 @@ type PortVlanMembers struct {
 type PortVlan struct {
 	Enabled  bool              `tlv:"8448"`
 	Groups   []PortVlanMembers `tlv:"8449"`
-	MaxVlans uint8             `tlv:"8450" schema:"readonly"`
+	MaxVlans uint8             `tlv:"8450"`
 }
 
 func (PortVlan) RequestCode() uint16 { return 8448 }

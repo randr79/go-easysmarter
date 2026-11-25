@@ -41,7 +41,7 @@ type LedStatus struct {
 func (LedStatus) RequestCode() uint16 { return 12 }
 
 type Autosaving struct {
-	Enabled bool `tlv:"13" schema:"readonly"`
+	Enabled bool `tlv:"13"`
 }
 
 func (Autosaving) RequestCode() uint16 { return 13 }

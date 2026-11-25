@@ -59,9 +59,9 @@ make test
 make check
 ```
 
-The protocol implementation is under `internal/`. Public manager/property
-models are under `pkg/`; see the [package guide](pkg/README.md) for a library
-usage overview.
+The protocol implementation is under `internal/`. Public configuration,
+manager/property, and observer/decoder APIs are under `pkg/`; see the
+[package guide](pkg/README.md) for a library usage overview.
 
 ## Protocol notes
 

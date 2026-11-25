@@ -21,6 +21,10 @@ RSA keys to decode protected traffic. When it sees an RSA session-key challenge,
 it decrypts the challenge and uses the negotiated key for subsequent messages
 from that switch.
 
+Wire values are converted to named, JSON-friendly values by the public
+`pkg/observer` decoder, so the same behavior is available to applications that
+do not use this example command.
+
 ## Output and separators
 
 Each decoded datagram includes the source IPv4 address, source port, destination
