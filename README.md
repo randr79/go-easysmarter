@@ -68,8 +68,9 @@ usage overview.
 - POST operations establish a session/token once and reuse it.
 - Some switch models require the RSA-negotiated RC4 key; others continue to use
   the default protocol key.
-- RSA challenge TLV 528 values contain an 8-byte little-endian ciphertext
-  prefixed by `00 04`. Nil, negative, or larger-than-64-bit values are rejected
-  instead of being truncated during encoding.
+- RSA challenge TLV 528 values contain four 16-bit little-endian ciphertext
+  limbs. The `00 04` prefix is the big-endian limb count, not part of the
+  ciphertext. Nil, negative, or larger-than-64-bit values are rejected instead
+  of being truncated during encoding.
 - A switch may not reply when the cable-test target is the port carrying the
   request.
